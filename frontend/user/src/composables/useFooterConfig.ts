@@ -65,8 +65,9 @@ export const useFooterConfig = (options: UseFooterConfigOptions = {}) => {
 
   const contact = computed(() => config.value?.contact as FooterContact | undefined)
 
+  // 后台全局联系方式目前仅支持 Telegram 和 WhatsApp。
   const hasContact = computed(() => Boolean(
-    contact.value?.telegram || contact.value?.whatsapp || contact.value?.email || contact.value?.support_url
+    contact.value?.telegram?.trim() || contact.value?.whatsapp?.trim()
   ))
 
   const quickLinks = computed<FooterQuickLink[]>(() => {
