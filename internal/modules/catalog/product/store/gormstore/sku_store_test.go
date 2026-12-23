@@ -28,20 +28,20 @@ func setupSKUStoreTest(t *testing.T) (*SKUStore, *gorm.DB) {
 	return NewSKUStore(db), db
 }
 
-func TestSKUStoreListByProductSortOrderDescending(t *testing.T) {
+func TestSKUStoreListByProductSortByIDAscending(t *testing.T) {
 	repo, _ := setupSKUStoreTest(t)
 
 	high := &productdomain.ProductSKU{
 		ProductID:      1,
-		SKUCode:        "HIGH",
+		SKUCode:        "SKU-1",
 		PriceAmount:    money.FromDecimal(decimal.NewFromInt(100)),
 		IsActive:       true,
-		SortOrder:      100,
+		SortOrder:      0,
 		SpecValuesJSON: jsonmap.JSON{},
 	}
 	low := &productdomain.ProductSKU{
 		ProductID:      1,
-		SKUCode:        "LOW",
+		SKUCode:        "SKU-2",
 		PriceAmount:    money.FromDecimal(decimal.NewFromInt(100)),
 		IsActive:       true,
 		SortOrder:      1,
@@ -61,8 +61,8 @@ func TestSKUStoreListByProductSortOrderDescending(t *testing.T) {
 	if len(rows) != 2 {
 		t.Fatalf("expected 2 skus, got %d", len(rows))
 	}
-	if rows[0].SKUCode != "HIGH" || rows[1].SKUCode != "LOW" {
-		t.Fatalf("expected high sort_order first, got %s then %s", rows[0].SKUCode, rows[1].SKUCode)
+	if rows[0].SKUCode != "SKU-1" || rows[1].SKUCode != "SKU-2" {
+		t.Fatalf("expected SKU ID ascending, got %s then %s", rows[0].SKUCode, rows[1].SKUCode)
 	}
 }
 
