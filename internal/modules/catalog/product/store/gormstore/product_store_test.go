@@ -445,7 +445,7 @@ func TestProductRepositoryListSortByIDAscending(t *testing.T) {
 		TitleJSON:   jsonmap.JSON{"zh-CN": "low"},
 		PriceAmount: money.FromDecimal(decimal.NewFromInt(100)),
 		IsActive:    true,
-		SortOrder:   1,
+		SortOrder:   100,
 	}
 	if err := repo.Create(high); err != nil {
 		t.Fatalf("create high sort product failed: %v", err)
@@ -469,7 +469,7 @@ func TestProductRepositoryListSortByIDAscending(t *testing.T) {
 		t.Fatalf("expected 2 products, got %d", len(rows))
 	}
 	if rows[0].Slug != "high-sort-product" || rows[1].Slug != "low-sort-product" {
-		t.Fatalf("expected high sort_order first, got %s then %s", rows[0].Slug, rows[1].Slug)
+		t.Fatalf("expected ID ascending, got %s then %s", rows[0].Slug, rows[1].Slug)
 	}
 }
 
