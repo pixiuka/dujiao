@@ -66,7 +66,7 @@ func TestProductServiceListPublicIncludesChildProductsForParentCategory(t *testi
 	}
 }
 
-func TestProductServiceListPublicSortOrderDescending(t *testing.T) {
+func TestProductServiceListPublicSortByIDAscending(t *testing.T) {
 	svc, db := newProductServiceForTest(t)
 
 	category := categorydomain.Category{
@@ -84,7 +84,7 @@ func TestProductServiceListPublicSortOrderDescending(t *testing.T) {
 		TitleJSON:   jsonmap.JSON{"zh-CN": "high"},
 		PriceAmount: money.FromDecimal(decimal.NewFromInt(10)),
 		IsActive:    true,
-		SortOrder:   100,
+		SortOrder:   1,
 	}
 	low := productdomain.Product{
 		CategoryID:  category.ID,
@@ -92,7 +92,7 @@ func TestProductServiceListPublicSortOrderDescending(t *testing.T) {
 		TitleJSON:   jsonmap.JSON{"zh-CN": "low"},
 		PriceAmount: money.FromDecimal(decimal.NewFromInt(10)),
 		IsActive:    true,
-		SortOrder:   1,
+		SortOrder:   100,
 	}
 	if err := db.Create(&high).Error; err != nil {
 		t.Fatalf("create high sort product failed: %v", err)
