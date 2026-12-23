@@ -48,8 +48,8 @@
           </ul>
         </div>
 
-        <!-- Contact -->
-        <div>
+        <!-- Contact: only show the section when at least one contact method is configured -->
+        <div v-if="hasContact">
           <h4 class="text-foreground font-bold mb-6">{{ t('footer.contact') }}</h4>
           <div class="space-y-4">
             <a v-if="config?.contact?.telegram" :href="config.contact.telegram" target="_blank"
@@ -141,5 +141,6 @@ const {
   brandDescription,
   quickLinks,
   footerLinks,
+  hasContact,
 } = useFooterConfig()
 </script>
