@@ -86,6 +86,30 @@
       </div>
 
 
+      <!-- Copyright -->
+      <div
+        class="border-t pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-muted-foreground">
+        <div class="space-y-1 text-center md:text-left">
+          <p>&copy; {{ currentYear }} {{ brandSiteName }}. {{ t('footer.rights') }}</p>
+>
+        </div>
+        <div class="flex flex-col items-center gap-2 md:items-end">
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-1 justify-center md:justify-end">
+            <router-link to="/privacy" class="hover:text-gray-900 dark:hover:text-gray-400">{{ t('footer.privacy') || 'Privacy Policy' }}</router-link>
+            <router-link to="/terms" class="hover:text-gray-900 dark:hover:text-gray-400">{{ t('footer.terms') || 'Terms of Service' }}</router-link>
+          </div>
+          <div v-if="footerLinks.length" class="flex flex-wrap items-center gap-x-4 gap-y-1 justify-center md:justify-end">
+            <a
+              v-for="link in footerLinks"
+              :key="link.name"
+              :href="link.url || 'javascript:void(0)'"
+              :target="link.url ? '_blank' : undefined"
+              rel="noopener noreferrer"
+              class="hover:text-gray-900 dark:hover:text-gray-400"
+            >{{ link.name }}</a>
+          </div>
+        </div>
+      </div>
     </div>
   </footer>
 </template>
