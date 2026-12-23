@@ -9,7 +9,6 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { formatMoney, getLocalizedText } from '@/utils/format'
 import { formatSkuDisplayLabel } from '@/utils/sku'
 import type { AdminDashboardInventoryAlert } from '@/api/types'
-import DashboardAd from '@/components/admin/DashboardAd.vue'
 
 interface DashboardAlertItem {
   type: string
@@ -428,12 +427,7 @@ onMounted(() => {
     <div v-if="dashboardError" class="rounded-xl border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm text-destructive">
       {{ dashboardError }}
     </div>
-
-    <div class="min-w-0">
-      <DashboardAd slot-code="dashboard_top_banner" layout="banner" />
-    </div>
-
-    <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4 [&>*]:min-w-0">
+<div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4 [&>*]:min-w-0">
       <Card class="min-w-0">
         <CardHeader class="pb-2">
           <CardTitle class="text-xs font-medium text-muted-foreground">{{ t('admin.dashboard.kpi.ordersTotal') }}</CardTitle>
@@ -551,11 +545,7 @@ onMounted(() => {
           <div class="mt-1 text-xs text-muted-foreground">{{ overview?.timezone || '-' }}</div>
         </CardContent>
       </Card>
-
-      <div class="min-w-0">
-        <DashboardAd slot-code="dashboard_kpi_card" layout="card" />
-      </div>
-    </div>
+</div>
 
     <div class="grid gap-4 xl:grid-cols-2 [&>*]:min-w-0">
       <Card class="min-w-0">
@@ -694,12 +684,7 @@ onMounted(() => {
         </CardContent>
       </Card>
     </div>
-
-    <div class="min-w-0">
-      <DashboardAd slot-code="dashboard_sponsored" layout="compact" />
-    </div>
-
-    <div class="grid gap-4 xl:grid-cols-2 [&>*]:min-w-0">
+<div class="grid gap-4 xl:grid-cols-2 [&>*]:min-w-0">
       <Card class="min-w-0">
         <CardHeader class="pb-2">
           <CardTitle class="text-sm">{{ t('admin.dashboard.alerts.title') }}</CardTitle>
