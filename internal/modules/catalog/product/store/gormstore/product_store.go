@@ -54,11 +54,11 @@ func (r *ProductStore) List(filter productcontract.ListFilter) ([]productdomain.
 		query = query.Where("products.is_active = ?", true)
 		query = query.Where("EXISTS (SELECT 1 FROM categories c WHERE c.id = products.category_id AND c.is_active = ? AND c.deleted_at IS NULL)", true)
 		query = query.Preload("SKUs", func(db *gorm.DB) *gorm.DB {
-			return db.Where("deleted_at IS NULL AND is_active = ?", true).Order("sort_order DESC, id ASC")
+			return db.Where("deleted_at IS NULL AND is_active = ?", true).Order("id ASC")
 		})
 	} else {
 		query = query.Preload("SKUs", func(db *gorm.DB) *gorm.DB {
-			return db.Where("deleted_at IS NULL").Order("sort_order DESC, id ASC")
+			return db.Where("deleted_at IS NULL").Order("id ASC")
 		})
 	}
 	if len(filter.CategoryIDs) > 0 {
@@ -197,11 +197,11 @@ func (r *ProductStore) GetBySlug(slug string, onlyActive bool) (*productdomain.P
 		query = query.Where("products.is_active = ?", true)
 		query = query.Where("EXISTS (SELECT 1 FROM categories c WHERE c.id = products.category_id AND c.is_active = ? AND c.deleted_at IS NULL)", true)
 		query = query.Preload("SKUs", func(db *gorm.DB) *gorm.DB {
-			return db.Where("deleted_at IS NULL AND is_active = ?", true).Order("sort_order DESC, id ASC")
+			return db.Where("deleted_at IS NULL AND is_active = ?", true).Order("id ASC")
 		})
 	} else {
 		query = query.Preload("SKUs", func(db *gorm.DB) *gorm.DB {
-			return db.Where("deleted_at IS NULL").Order("sort_order DESC, id ASC")
+			return db.Where("deleted_at IS NULL").Order("id ASC")
 		})
 	}
 
@@ -224,7 +224,7 @@ func (r *ProductStore) GetByID(id string) (*productdomain.Product, error) {
 	var product productdomain.Product
 	if err := r.db.Preload("Category", "deleted_at IS NULL").
 		Preload("SKUs", func(db *gorm.DB) *gorm.DB {
-			return db.Where("deleted_at IS NULL AND is_active = ?", true).Order("sort_order DESC, id ASC")
+			return db.Where("deleted_at IS NULL AND is_active = ?", true).Order("id ASC")
 		}).
 		Where("products.deleted_at IS NULL").
 		First(&product, pk).Error; err != nil {
@@ -245,7 +245,7 @@ func (r *ProductStore) GetAdminByID(id string) (*productdomain.Product, error) {
 	var product productdomain.Product
 	if err := r.db.Preload("Category", "deleted_at IS NULL").
 		Preload("SKUs", func(db *gorm.DB) *gorm.DB {
-			return db.Where("deleted_at IS NULL").Order("sort_order DESC, id ASC")
+			return db.Where("deleted_at IS NULL").Order("id ASC")
 		}).
 		Where("products.deleted_at IS NULL").
 		First(&product, pk).Error; err != nil {
