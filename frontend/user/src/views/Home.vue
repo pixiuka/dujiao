@@ -92,6 +92,16 @@
       </div>
     </section>
 
+    <section v-if="announcementText" class="relative z-10 mt-5">
+      <div class="container mx-auto px-4">
+        <div class="rounded-2xl border border-slate-100 bg-white px-5 py-4 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+          <div class="text-sm font-medium text-slate-500 dark:text-slate-400">{{ announcementTitle }}</div>
+          <div class="my-3 border-t border-slate-200 dark:border-slate-700"></div>
+          <div class="theme-prose prose prose-sm max-w-none break-words text-slate-700 dark:text-slate-200 dark:prose-invert" v-html="sanitizedAnnouncementContent"></div>
+        </div>
+      </div>
+    </section>
+
     <ProductCatalog
       class="pb-14"
       :class="showHeroSection ? 'pt-5 lg:pt-6' : 'pt-24'"
@@ -137,12 +147,6 @@
     </section>
     </div>
 
-    <AnnouncementModal
-      v-if="activeAnnouncement"
-      :announcement="activeAnnouncement"
-      :visible="announcementVisible"
-      @update:visible="announcementVisible = $event"
-    />
   </div>
 </template>
 
@@ -150,6 +154,7 @@
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
+import DOMPurify from 'dompurify'
 import { Bell, ChevronRight, Newspaper } from 'lucide-vue-next'
 import { postAPI } from '../api'
 import { Badge } from '../components/ui/badge'
@@ -159,8 +164,7 @@ import { useBannerCarousel } from '../composables/useBannerCarousel'
 import { usePageSeo } from '../composables/usePageSeo'
 import { useAppStore } from '../stores/app'
 import ProductCatalog from '../components/ProductCatalog.vue'
-import AnnouncementModal from '../components/AnnouncementModal.vue'
-import { useAnnouncement, type HomeAnnouncement } from '../composables/useAnnouncement'
+import { processHtmlForDisplay } from '../utils/content'
 
 const router = useRouter()
 const { t } = useI18n()
@@ -177,9 +181,6 @@ const isListMode = computed(() => templateMode.value === 'list')
 // ==================== Shared State ====================
 const posts = ref<any[]>([])
 
-const { shouldShow } = useAnnouncement()
-const activeAnnouncement = ref<HomeAnnouncement | null>(null)
-const announcementVisible = ref(false)
 
 // ==================== Banner Carousel ====================
 const {
@@ -199,6 +200,28 @@ const {
   onBannerTouchEnd,
   stopHeroAutoPlay,
 } = useBannerCarousel()
+
+const announcementTitle = computed(() => {
+  const announcement = appStore.config?.announcement
+  if (!announcement || typeof announcement !== 'object') return '公告'
+  const title = getLocalizedText(announcement.title)
+  return String(title || '').trim() || '公告'
+})
+const announcementText = computed(() => {
+  const value = appStore.config?.announcement
+  if (typeof value === 'string') return value
+  if (value && typeof value === 'object') return getLocalizedText(value.content || value.text || value.title)
+  return ''
+})
+const sanitizedAnnouncementContent = computed(() => {
+  const html = processHtmlForDisplay(String(announcementText.value || ''))
+  return DOMPurify.sanitize(html, {
+    ALLOWED_TAGS: ['p', 'br', 'strong', 'em', 'u', 's', 'code', 'pre', 'blockquote', 'ul', 'ol', 'li', 'a', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'span', 'div', 'img', 'hr', 'table', 'thead', 'tbody', 'tr', 'td', 'th', 'colgroup', 'col'],
+    ALLOWED_ATTR: ['href', 'target', 'rel', 'src', 'alt', 'title', 'style', 'colspan', 'rowspan', 'width'],
+    ALLOW_DATA_ATTR: false,
+    ALLOWED_URI_REGEXP: /^(?:https?:|mailto:|tel:|#|\/(?!\/))/i,
+  })
+})
 
 const showNewsPanel = computed(() => latestSectionVisible.value && posts.value.length > 0)
 const leadPost = computed(() => posts.value[0])
@@ -244,18 +267,9 @@ const loadLatestPosts = async () => {
 }
 
 // ==================== Lifecycle ====================
-const showAnnouncementIfNeeded = () => {
-  const announcement = appStore.config?.announcement as HomeAnnouncement | undefined
-  if (announcement && shouldShow(announcement)) {
-    activeAnnouncement.value = announcement
-    announcementVisible.value = true
-  }
-}
-
 onMounted(async () => {
   await appStore.loadConfig()
   await Promise.all([loadBanners(), loadLatestPosts()])
-  showAnnouncementIfNeeded()
 })
 
 onUnmounted(() => {
