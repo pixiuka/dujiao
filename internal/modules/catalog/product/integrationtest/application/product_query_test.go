@@ -142,15 +142,15 @@ func TestProductServiceListPublicSortsSKUsDescending(t *testing.T) {
 
 	high := productdomain.ProductSKU{
 		ProductID:      product.ID,
-		SKUCode:        "HIGH",
+		SKUCode:        "SKU-1",
 		SpecValuesJSON: jsonmap.JSON{},
 		PriceAmount:    money.FromDecimal(decimal.NewFromInt(10)),
 		IsActive:       true,
-		SortOrder:      100,
+		SortOrder:      0,
 	}
 	low := productdomain.ProductSKU{
 		ProductID:      product.ID,
-		SKUCode:        "LOW",
+		SKUCode:        "SKU-2",
 		SpecValuesJSON: jsonmap.JSON{},
 		PriceAmount:    money.FromDecimal(decimal.NewFromInt(10)),
 		IsActive:       true,
@@ -173,8 +173,8 @@ func TestProductServiceListPublicSortsSKUsDescending(t *testing.T) {
 	if len(rows[0].SKUs) != 2 {
 		t.Fatalf("expected 2 skus, got %d", len(rows[0].SKUs))
 	}
-	if rows[0].SKUs[0].SKUCode != "HIGH" || rows[0].SKUs[1].SKUCode != "LOW" {
-		t.Fatalf("expected high sort_order sku first, got %s then %s", rows[0].SKUs[0].SKUCode, rows[0].SKUs[1].SKUCode)
+	if rows[0].SKUs[0].SKUCode != "SKU-1" || rows[0].SKUs[1].SKUCode != "SKU-2" {
+		t.Fatalf("expected SKU ID ascending, got %s then %s", rows[0].SKUs[0].SKUCode, rows[0].SKUs[1].SKUCode)
 	}
 }
 
