@@ -54,29 +54,28 @@ func TestProductServiceTestsAreSplitByResponsibility(t *testing.T) {
 		t.Fatalf("stat product_service_test.go: %v", err)
 	}
 
-	expectedOwner := map[string]string{
-		"TestProductServiceUpdateRejectsDisablingAutoSKUWithCardSecretStock" : "product_sku_test.go",
-		"TestApplyAutoStockCounts_LegacyStockPrefersDefaultSKU"              : "product_stock_test.go",
-		"TestProductServiceListPublicIncludesChildProductsForParentCategory" : "product_query_test.go",
-		"TestProductServiceListPublicSortByIDAscending"                      : "product_query_test.go",
-		"TestProductServiceListPublicSortsSKUsDescending"                    : "product_query_test.go",
-		"TestProductServiceGetAdminByIDIncludesInactiveSKUs"                 : "product_query_test.go",
-		"TestProductServiceCreateRejectsParentCategoryWithChildren"          : "product_create_test.go",
-		"TestProductServiceCreateFiltersUnavailablePaymentChannels"          : "product_create_test.go",
-		"TestProductServiceCreateRejectsInvalidPurchaseLimits"               : "product_create_test.go",
-		"TestProductServiceUpdateKeepsMappedProductFulfillmentUpstream"      : "product_update_test.go",
-		"TestProductServiceUpdateFiltersUnavailablePaymentChannels"          : "product_update_test.go",
-		"TestProductServiceUpdateRejectsInvalidPurchaseLimits"               : "product_update_test.go",
-		"TestProductServiceQuickUpdateRejectsActivationWithoutCategory"      : "product_admin_test.go",
-		"TestProductServiceDeleteCascade"                                    : "product_admin_test.go",
-		"TestProductServiceDeleteRollsBackCascadeWhenProductDeleteFails"     : "product_admin_test.go",
-		"TestProductServiceUpdateWholesalePricesOptionalSemantics"           : "product_wholesale_test.go",
-		"TestProductServiceUpdateWholesalePricesOnlyTouchesWholesaleField"   : "product_wholesale_test.go",
-		"TestProductServiceUpdateWholesalePricesClearsTiers"                 : "product_wholesale_test.go",
-		"TestProductServiceUpdateWholesalePricesRejectsInvalidInputs"        : "product_wholesale_test.go",
-		"TestProductServiceUpdateWholesalePricesValidatesSKUBelonging"       : "product_wholesale_test.go",
-		"TestProductServiceUpdateWholesalePricesReturnsNotFound"             : "product_wholesale_test.go",
-	}
+	expectedOwner := make(map[string]string)
+	expectedOwner["TestProductServiceUpdateRejectsDisablingAutoSKUWithCardSecretStock"] = "product_sku_test.go"
+	expectedOwner["TestApplyAutoStockCounts_LegacyStockPrefersDefaultSKU"] = "product_stock_test.go"
+	expectedOwner["TestProductServiceListPublicIncludesChildProductsForParentCategory"] = "product_query_test.go"
+	expectedOwner["TestProductServiceListPublicSortByIDAscending"] = "product_query_test.go"
+	expectedOwner["TestProductServiceListPublicSortsSKUsDescending"] = "product_query_test.go"
+	expectedOwner["TestProductServiceGetAdminByIDIncludesInactiveSKUs"] = "product_query_test.go"
+	expectedOwner["TestProductServiceCreateRejectsParentCategoryWithChildren"] = "product_create_test.go"
+	expectedOwner["TestProductServiceCreateFiltersUnavailablePaymentChannels"] = "product_create_test.go"
+	expectedOwner["TestProductServiceCreateRejectsInvalidPurchaseLimits"] = "product_create_test.go"
+	expectedOwner["TestProductServiceUpdateKeepsMappedProductFulfillmentUpstream"] = "product_update_test.go"
+	expectedOwner["TestProductServiceUpdateFiltersUnavailablePaymentChannels"] = "product_update_test.go"
+	expectedOwner["TestProductServiceUpdateRejectsInvalidPurchaseLimits"] = "product_update_test.go"
+	expectedOwner["TestProductServiceQuickUpdateRejectsActivationWithoutCategory"] = "product_admin_test.go"
+	expectedOwner["TestProductServiceDeleteCascade"] = "product_admin_test.go"
+	expectedOwner["TestProductServiceDeleteRollsBackCascadeWhenProductDeleteFails"] = "product_admin_test.go"
+	expectedOwner["TestProductServiceUpdateWholesalePricesOptionalSemantics"] = "product_wholesale_test.go"
+	expectedOwner["TestProductServiceUpdateWholesalePricesOnlyTouchesWholesaleField"] = "product_wholesale_test.go"
+	expectedOwner["TestProductServiceUpdateWholesalePricesClearsTiers"] = "product_wholesale_test.go"
+	expectedOwner["TestProductServiceUpdateWholesalePricesRejectsInvalidInputs"] = "product_wholesale_test.go"
+	expectedOwner["TestProductServiceUpdateWholesalePricesValidatesSKUBelonging"] = "product_wholesale_test.go"
+	expectedOwner["TestProductServiceUpdateWholesalePricesReturnsNotFound"] = "product_wholesale_test.go"
 
 	actualOwners := make(map[string][]string, len(expectedOwner))
 	for _, file := range []string{
