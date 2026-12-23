@@ -58,7 +58,7 @@ func TestProductServiceTestsAreSplitByResponsibility(t *testing.T) {
 		"TestProductServiceUpdateRejectsDisablingAutoSKUWithCardSecretStock": "product_sku_test.go",
 		"TestApplyAutoStockCounts_LegacyStockPrefersDefaultSKU":              "product_stock_test.go",
 		"TestProductServiceListPublicIncludesChildProductsForParentCategory": "product_query_test.go",
-		"TestProductServiceListPublicSortOrderDescending":                    "product_query_test.go",
+		"TestProductServiceListPublicSortByIDAscending":                     "product_query_test.go",
 		"TestProductServiceListPublicSortsSKUsDescending":                    "product_query_test.go",
 		"TestProductServiceGetAdminByIDIncludesInactiveSKUs":                 "product_query_test.go",
 		"TestProductServiceCreateRejectsParentCategoryWithChildren":          "product_create_test.go",
