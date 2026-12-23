@@ -428,7 +428,7 @@ func TestListStockStatusAutoUsesLowStockThreshold(t *testing.T) {
 	})
 }
 
-func TestProductRepositoryListSortOrderDescending(t *testing.T) {
+func TestProductRepositoryListSortByIDAscending(t *testing.T) {
 	repo, _ := setupProductStoreTest(t)
 
 	high := &productdomain.Product{
@@ -437,7 +437,7 @@ func TestProductRepositoryListSortOrderDescending(t *testing.T) {
 		TitleJSON:   jsonmap.JSON{"zh-CN": "high"},
 		PriceAmount: money.FromDecimal(decimal.NewFromInt(100)),
 		IsActive:    true,
-		SortOrder:   100,
+		SortOrder:   1,
 	}
 	low := &productdomain.Product{
 		CategoryID:  1,
