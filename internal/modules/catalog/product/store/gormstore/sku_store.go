@@ -42,7 +42,7 @@ func (r *SKUStore) ListByProduct(productID uint, onlyActive bool) ([]productdoma
 		query = query.Where("is_active = ?", true)
 	}
 	var items []productdomain.ProductSKU
-	if err := query.Order("sort_order DESC, id ASC").Find(&items).Error; err != nil {
+	if err := query.Order("id ASC").Find(&items).Error; err != nil {
 		return nil, err
 	}
 	return items, nil
