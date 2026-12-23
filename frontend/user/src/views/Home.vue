@@ -92,7 +92,7 @@
       </div>
     </section>
 
-    <section v-if="announcementText" class="relative z-10 mt-5">
+    <section v-if="announcementText" class="relative z-10" :class="showHeroSection ? 'mt-5' : 'mt-24'">
       <div class="container mx-auto px-4">
         <div class="rounded-2xl border border-slate-100 bg-white px-5 py-4 shadow-sm dark:border-slate-800 dark:bg-slate-900">
           <div class="text-sm font-medium text-slate-500 dark:text-slate-400">{{ announcementTitle }}</div>
@@ -104,7 +104,7 @@
 
     <ProductCatalog
       class="pb-14"
-      :class="showHeroSection ? 'pt-5 lg:pt-6' : 'pt-24'"
+      :class="showHeroSection || announcementText ? 'pt-5 lg:pt-6' : 'pt-24'"
       :layout="isListMode ? 'list' : 'grid'"
       @category-name="seoCategoryName = $event"
     />
