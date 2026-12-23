@@ -545,7 +545,11 @@ onMounted(() => {
           <div class="mt-1 text-xs text-muted-foreground">{{ overview?.timezone || '-' }}</div>
         </CardContent>
       </Card>
-</div>
+
+      <div class="min-w-0">
+        <DashboardAd slot-code="dashboard_kpi_card" layout="card" />
+      </div>
+    </div>
 
     <div class="grid gap-4 xl:grid-cols-2 [&>*]:min-w-0">
       <Card class="min-w-0">
@@ -684,7 +688,12 @@ onMounted(() => {
         </CardContent>
       </Card>
     </div>
-<div class="grid gap-4 xl:grid-cols-2 [&>*]:min-w-0">
+
+    <div class="min-w-0">
+      <DashboardAd slot-code="dashboard_sponsored" layout="compact" />
+    </div>
+
+    <div class="grid gap-4 xl:grid-cols-2 [&>*]:min-w-0">
       <Card class="min-w-0">
         <CardHeader class="pb-2">
           <CardTitle class="text-sm">{{ t('admin.dashboard.alerts.title') }}</CardTitle>
