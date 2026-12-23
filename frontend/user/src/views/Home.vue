@@ -92,7 +92,18 @@
       </div>
     </section>
 
-    <section v-if="announcementText" class="relative z-10" :class="showHeroSection ? 'mt-5' : 'mt-24'">
+    <section v-if="announcementLoading && !announcementText" class="relative z-10" :class="showHeroSection ? 'mt-5' : 'mt-24'">
+      <div class="container mx-auto px-4">
+        <div class="animate-pulse rounded-2xl border border-slate-100 bg-white px-5 py-4 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+          <div class="h-4 w-16 rounded bg-slate-200 dark:bg-slate-700"></div>
+          <div class="my-3 border-t border-slate-200 dark:border-slate-700"></div>
+          <div class="h-3 w-3/4 rounded bg-slate-200 dark:bg-slate-700"></div>
+          <div class="mt-2 h-3 w-1/2 rounded bg-slate-200 dark:bg-slate-700"></div>
+        </div>
+      </div>
+    </section>
+
+    <section v-else-if="announcementText" class="relative z-10" :class="showHeroSection ? 'mt-5' : 'mt-24'">
       <div class="container mx-auto px-4">
         <div class="rounded-2xl border border-slate-100 bg-white px-5 py-4 shadow-sm dark:border-slate-800 dark:bg-slate-900">
           <div class="text-sm font-medium text-slate-500 dark:text-slate-400">{{ announcementTitle }}</div>
@@ -170,6 +181,8 @@ const router = useRouter()
 const { t } = useI18n()
 const { getLocalizedText } = useLocalized()
 const appStore = useAppStore()
+
+const announcementLoading = ref(true)
 
 const templateMode = computed(() => appStore.config?.template_mode || 'card')
 const navBuiltin = computed(() => (appStore.config?.nav_config as { builtin?: Record<string, boolean> } | undefined)?.builtin)
@@ -269,6 +282,7 @@ const loadLatestPosts = async () => {
 // ==================== Lifecycle ====================
 onMounted(async () => {
   await appStore.loadConfig()
+  announcementLoading.value = false
   await Promise.all([loadBanners(), loadLatestPosts()])
 })
 
